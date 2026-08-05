@@ -1,0 +1,137 @@
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..1000&family=Google+Sans:ital,wght@0,400..700;1,400..700&display=swap");
+
+/* * { outline: 1px solid red !important; } */
+
+* {
+  font-family: "Google Sans Flex", "Google Sans", sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #080f19;
+  color: white;
+  font-family: "Google Sans Flex", "Google Sans", sans-serif;
+}
+
+/* Keep scrollable areas subtle and consistent with the dark interface. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #526b7b transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #526b7b;
+  border: 2px solid #080f19;
+  border-radius: 8px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #6c8a9d;
+}
+
+.nav-link {
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-right: 10px;
+  margin-left: 10px;
+  padding: 10px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.nav-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 6px 20px rgba(155, 81, 224, 0.4);
+}
+
+.rotate {
+  animation: rotation 12s infinite linear;
+}
+
+@keyframes rotation {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(359deg);
+  }
+}
+
+.pulse-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .rotate,
+  .pulse-float,
+  .typing-dot {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* Typing indicator dots */
+.typing-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1ba1e3, #9b51e0);
+  display: inline-block;
+  animation: typing-dot-bounce 1.3s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(1) {
+  animation-delay: 0s;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typing-dot-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  30% {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+}
