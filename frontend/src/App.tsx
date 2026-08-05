@@ -7,7 +7,7 @@ import Signup from "./pages/Signup";
 const Chat = lazy(() => import("./pages/Chat"));
 import NotFound from "./pages/NotFound";
 import { useAuth } from "./context/useAuth";
-import { Box, Typography } from "@mui/material";
+import { Box, CircularProgress } from "@mui/material";
 
 const LoadingScreen = () => (
   <Box
@@ -19,7 +19,7 @@ const LoadingScreen = () => (
       px: 2,
     }}
   >
-    <Typography color="white">Checking authentication...</Typography>
+    <CircularProgress sx={{ color: "white" }} />
   </Box>
 );
 
